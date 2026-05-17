@@ -1,4 +1,11 @@
 text/html
+{#
+   HTML table format
+   -----------------
+
+   Writes a table header,
+   then one table row per row of the result.
+-#}
 <table>
 <thead>
 {% for col in columns -%}
@@ -7,9 +14,9 @@ text/html
 </thead>
 {% for feat in features -%}
 <tr>
-{% for col in columns -%}
+{%- for col in columns -%}
 <td>{{feat.get(col)}}</td>
-{% endfor -%}
+{%- endfor -%}
 </tr>
 {% endfor -%}
 </table>

@@ -12,7 +12,7 @@ text/markdown
    This output format needs to iterate over all values
    to find out column widhts, which can make it slower
    on large amounts of data.
-#}
+-#}
 {%- set widths=column_widths(features) -%}
 | 
 {%- for col in columns -%}
@@ -30,6 +30,6 @@ text/markdown
 {%- else -%}
 {{ " %-*s" % (widths[col], escape_md(feat.get(col))) }} |
 {%- endif -%}
-{%- endfor -%}
+{%- endfor %}
 {% endfor %}
 

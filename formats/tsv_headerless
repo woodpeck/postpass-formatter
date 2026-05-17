@@ -6,7 +6,7 @@ text/tab-separated-values
    Writes one line per row of the result. 
    Values are quoted and escaped if they are not integers.
 
-#}
+-#}
 {%- for feat in features -%}
 {%- for col in columns -%}
 {%- if is_integer(feat.get(col)) -%}
@@ -15,6 +15,6 @@ text/tab-separated-values
 "{{escape_csv(feat.get(col))}}"
 {%- endif -%}
 {{- "\t" if not loop.last else "" -}}
-{%- endfor -%}
+{% endfor %}
 {% endfor %}
 
