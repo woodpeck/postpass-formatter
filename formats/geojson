@@ -1,0 +1,6 @@
+application/geo+json
+{
+    "type" : "FeatureCollection",
+    "features" : {{ json_dumps(features) }}
+}
+

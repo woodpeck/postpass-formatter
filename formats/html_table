@@ -1,0 +1,16 @@
+text/html
+<table>
+<thead>
+{% for col in columns -%}
+<th>{{col}}</th>
+{% endfor -%}
+</thead>
+{% for feat in features -%}
+<tr>
+{% for col in columns -%}
+<td>{{feat.get(col)}}</td>
+{% endfor -%}
+</tr>
+{% endfor -%}
+</table>
+

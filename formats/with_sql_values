@@ -1,0 +1,27 @@
+text/plain
+{#
+   Postgres WITH format
+   --------------------
+
+
+-#}
+(
+{%- for col in columns -%}
+"{{col}}"{{ "," if not loop.last else "" }}
+{%- endfor -%}
+) AS (VALUES
+{%- for feat in features -%}
+(
+{%- for col in columns -%}
+{%- if is_integer(feat.get(col)) -%}
+{{feat.get(col)}}
+{%- else -%}
+'{{escape_pg(feat.get(col))}}'
+{%- endif -%}
+{{- "," if not loop.last else "" -}}
+{%- endfor -%}
+)
+{{- "," if not loop.last else "" -}}
+{%- endfor -%}
+)
+
