@@ -48,13 +48,13 @@ jinja2_env.globals.update(is_integer = is_integer)
 class Formatter:
     def on_post(self, req, resp):
         form = req.get_media()
-        self.do_request(form, resp)
+        self.do_request(form, req.user_agent, resp)
 
     def on_get(self, req, resp):
         form = req.params
-        self.do_request(form, resp)
+        self.do_request(form, req.user_agent, resp)
 
-    def do_request(self, form, resp):
+    def do_request(self, form, ua, resp):
         # if "format" variable is specified, gobble up
         format = form.get("format", "geojson")
 
@@ -70,8 +70,12 @@ class Formatter:
         if not form.get("options[geojson]"):
             form["options[geojson]"] = "true" if (format in ["geojson", "geojson_pretty"]) else "false"
 
+        pp_req_headers = {}
+        if ua is not None:
+            pp_req_headers["User-Agent"] = ua
+
         # pass request to local postpass instance
-        postpass_response = requests.get("http://localhost:8081/interpreter", params=form)
+        postpass_response = requests.get("http://localhost:8081/interpreter", params=form, headers=pp_req_headers)
 
         # parse JSON
         json = postpass_response.json()
