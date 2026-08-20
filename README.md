@@ -4,6 +4,12 @@ A Python WSGI script that wraps around a local Postpass instance
 and converts the output into various formats using the Jinja 
 templating library.
 
+## Installation
+
+Install dependencies
+
+    $ pip install jinja2 falcon requests
+
 ## Running it
 
 You can run this standalone on port 8001 with
