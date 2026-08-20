@@ -98,6 +98,12 @@ class Formatter:
         # we're always successful
         resp.status = falcon.HTTP_200  
 
+        # Copy all the response headers from postpass.
+        for hdr in postpass_response.headers:
+            if hdr.lower() not in ['content-length', 'content-type', 'server']:
+                resp.set_header(hdr, postpass_response.headers[hdr])
+        
+
         # we expect first line of rendered template to be content type,
         # rest is payload to return
         (ctype, body) = rendered_template.split("\n", 1)
