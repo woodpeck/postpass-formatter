@@ -47,11 +47,18 @@ jinja2_env.globals.update(is_integer = is_integer)
 
 class Formatter:
     def on_post(self, req, resp):
-        # extract POST variables
         form = req.get_media()
+        self.do_request(form, resp)
 
+    def on_get(self, req, resp):
+        form = req.params
+        self.do_request(form, resp)
+
+    def do_request(self, form, resp):
         # if "format" variable is specified, gobble up
-        if format := form.get("format"): 
+        format = form.get("format", "geojson")
+
+        if "format" in form:
             del form["format"]
 
         # initialize Jinja with given format - errors out her
